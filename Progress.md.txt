@@ -1,0 +1,3 @@
+### Day 1
+- Built: Split the Customer Ticket API into clean schemas, services, routers, and main files with strict types and proper status codes.
+- Fixed: Solved Windows blocking `fastapi.exe` using `python -m`, and fixed the empty router prefix error by adding `prefix="/tickets"`.
