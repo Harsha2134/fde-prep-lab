@@ -3,8 +3,8 @@ from app.schemas.ticket import TicketResponse,TicketCreate
 
 from app.services.ticket_service import(
     create_ticket,
-    list__tickets,
-    get_ticket_by_id
+    get_ticket_by_id,
+    list_tickets
 )
 
 router = APIRouter(prefix= "/tickets",tags=["tickets"])
@@ -15,7 +15,7 @@ def create_new_ticket(ticket_in:TicketCreate):
 
 @router.get("", response_model=list[TicketResponse])
 def get_all_tickets(status: str | None = None):
-    return list__tickets(status)
+    return list_tickets(status)
 
 
 @router.get("/{tid}",response_model=TicketResponse)
