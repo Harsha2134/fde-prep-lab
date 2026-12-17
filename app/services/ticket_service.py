@@ -12,16 +12,16 @@ def create_ticket(ticket_in: TicketCreate)-> TicketResponse:
     tickets.append(ticket)
     return ticket
 
-def  list__tickets(status:str | None = None)-> list[TicketResponse]:
-   if status == None:
+def  list_tickets(status:str | None = None) -> list[TicketResponse]:
+   if status is None:
       return tickets
    
-   return[tickets for ticket in tickets if ticket.status == status]
+   return[ticket for ticket in tickets if ticket.status == status]
 
 
 def get_ticket_by_id(tid: int)-> TicketResponse | None:
    for ticket in tickets:
-      if ticket.id == tid:
+      if ticket.id is tid:
          return ticket
 
    return None
